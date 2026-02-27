@@ -1,0 +1,674 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#ec5b13",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221610",
+            },
+            fontFamily: {
+              display: ["Public Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style data-purpose="custom-animations">
+      @keyframes meshGradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(2deg);
+        }
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+      }
+
+      @keyframes revealUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+          filter: blur(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+          filter: blur(0);
+        }
+      }
+
+      @keyframes glowPulse {
+        0% {
+          box-shadow: 0 0 5px rgba(255, 69, 0, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 25px rgba(255, 69, 0, 0.4);
+        }
+        100% {
+          box-shadow: 0 0 5px rgba(255, 69, 0, 0.2);
+        }
+      }
+
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .reveal-text {
+        animation: revealUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        opacity: 0;
+      }
+
+      .stagger-1 {
+        animation-delay: 0.2s;
+      }
+
+      .stagger-2 {
+        animation-delay: 0.4s;
+      }
+
+      .stagger-3 {
+        animation-delay: 0.6s;
+      }
+
+      .glass-morphism {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+      }
+    </style>
+    <style data-purpose="typography">
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8f6f6;
+        color: #1a1a1a;
+        overflow-x: hidden;
+      }
+      .hero-title {
+        font-family: "Montserrat", sans-serif;
+        letter-spacing: -0.05em;
+        line-height: 0.85;
+      }
+      .accent-color {
+        color: #ff4500; /* Electric Orange */
+      }
+      .btn-gradient {
+        background: linear-gradient(135deg, #ff4500, #ff8c00);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .btn-gradient:hover {
+        transform: scale(1.05);
+        animation: glowPulse 2s infinite;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-black text-slate-900 dark:text-slate-100 font-display"
+  >
+    <!-- Top Navigation Bar -->
+    <nav
+      class="sticky top-0 w-full z-50 bg-white/50 backdrop-blur-md border-b border-white/10 dark:bg-black/50"
+      data-purpose="main-nav"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between"
+      >
+        <div
+          class="text-2xl font-extrabold tracking-tighter dark:text-white uppercase"
+        >
+          example<span class="text-primary">PRO</span>
+        </div>
+
+        <div>
+          <a
+            onclick="window.location.href = '/checkout.html'"
+            class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-twelve font-semibold transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg shadow-primary/20 roudned-sm md:rounded-md"
+            href="#order"
+          >
+            Order Now
+          </a>
+        </div>
+      </div>
+    </nav>
+    <!-- Hero Section -->
+    <div
+      class="relative min-h-screen flex items-center justify-center overflow-hidden mesh bg-"
+      data-purpose="hero-container"
+    >
+      <!-- Background Decorative Text (Large Typography) -->
+      <div
+        class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none overflow-hidden bg-transparent lg:font-bold"
+        data-purpose="decorative-background-text"
+      >
+        <h2
+          class="hero-title text-[20vw] opacity-[0.03] dark:opacity-[0.05] whitespace-nowrap leading-none uppercase text-black dark:text-white"
+        >
+          ULTRA PREMIUM
+        </h2>
+        <h2
+          class="hero-title text-[20vw] opacity-[0.03] dark:opacity-[0.05] whitespace-nowrap leading-none uppercase text-black dark:text-white"
+        >
+          SOUNDSCAPES
+        </h2>
+      </div>
+      <!-- BEGIN: Hero Content -->
+      <section
+        class="relative z-10 w-full max-w-7xl mx-auto px-6 grid grid-cols-1 items-center justify-items-center text-center"
+      >
+        <!-- Main Heading (Split layout effect via typography) -->
+        <div class="relative w-full mb-4">
+          <h1
+            class="hero-title text-7xl md:text-[10rem] uppercase font-black tracking-tighter leading-none reveal-text stagger-2 text-black dark:text-white"
+          >
+            AURA <span class="block md:inline accent-color">ONE</span>
+          </h1>
+        </div>
+        <!-- Centered Product Image Container -->
+        <div class="relative group my-8" data-purpose="hero-product-display">
+          <!-- Shadow/Glow under product -->
+          <div
+            class="absolute inset-0 bg-orange-500/20 blur-[100px] rounded-full transform scale-75 group-hover:scale-100 transition-transform duration-1000"
+          ></div>
+          <!-- Main Product Image (Placeholder for Premium Headphones) -->
+          <img
+            alt="Aura One Premium Headphones"
+            class="animate-float relative w-[300px] md:w-[500px] h-auto object-contain drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)] cursor-pointer"
+            id="hero-product-image"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlkzfqn73cOFnZwgRKCNHgz6AB-mqCShMwbIq0qTaeOn6w6r0f4K9M4s4d10Cil95bmPfIJJ5tM-TpEQrOuI0CVW3ySorq5A1V3GisnZ65isqaiVrcyTy7HaXHuCQykFHJywLYLocav9QiBbmmipAFMwzCVx6AEBH0FNXvbyy3gRrD3zVGJRTPxHCUwFy0rAf7lBViefPrrPQ5_KDbA1RaAEuIKbboyJTA94NvhoiTevB04q2n-xXuoZYojW2DJtXSihaqPXvlt3Mj"
+          />
+        </div>
+        <!-- CTA and Subtext -->
+        <div
+          class="flex flex-col items-center gap-8 reveal-text stagger-3"
+          data-purpose="hero-cta-area"
+        >
+          <p
+            class="max-w-md text-gray-600 text-sm md:text-base leading-relaxed font-medium tracking-wide uppercase"
+          >
+            Engineering the future of acoustic perfection. Experience sound
+            without boundaries.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-6 items-center">
+            <button
+              class="btn-gradient px-12 py-5 rounded-full text-white font-bold uppercase tracking-widest text-xs"
+            >
+              Order Now — $499
+            </button>
+            <button
+              class="text-xs uppercase tracking-widest font-bold border-b border-black/20 pb-1 hover:border-orange-500 transition-colors text-black"
+            >
+              View Specs
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- END: Hero Content -->
+      <!-- Scroll Indicator -->
+      <div
+        class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30 text-black"
+      >
+        <span class="text-[10px] uppercase tracking-widest font-bold"
+          >Scroll</span
+        >
+        <div
+          class="w-[1px] h-12 bg-gradient-to-b from-black to-transparent"
+        ></div>
+      </div>
+    </div>
+    <!-- Pricing Section -->
+    <section class="py-12 bg-white dark:bg-black">
+      <div class="max-w-7xl mx-auto px-4">
+        <div
+          class="flex flex-col md:flex-row items-center justify-between p-8 bg-background-light dark:bg-black rounded-3xl border border-primary/10 shadow-sm"
+        >
+          <div class="mb-6 md:mb-0 text-center md:text-left">
+            <p class="text-primary font-bold mb-1">Limited Time Launch Offer</p>
+            <h3 class="text-2xl font-bold">Get 25% off today</h3>
+          </div>
+          <div class="flex items-center gap-6">
+            <div class="text-right">
+              <span class="text-slate-400 line-through text-lg">$399.00</span>
+              <div class="text-4xl font-black text-slate-900 dark:text-white">
+                $299.00
+              </div>
+            </div>
+            <div
+              class="bg-primary text-white px-4 py-2 rounded-xl font-black transform rotate-3"
+            >
+              -25%
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Features Grid -->
+    <section class="py-20 bg-white dark:bg-slate-900/50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl lg:text-5xl font-black mb-4">
+            Masterfully Crafted Features
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400">
+            Everything you need, nothing you don't.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Feature 1 -->
+          <div
+            class="p-8 bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 hover:border-primary/50 transition-colors group"
+          >
+            <div
+              class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all"
+            >
+              <span class="material-symbols-outlined text-3xl">bolt</span>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Ultra Fast</h4>
+            <p
+              class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed"
+            >
+              Experience zero lag with our proprietary speed-optimized
+              architecture.
+            </p>
+          </div>
+          <!-- Feature 2 -->
+          <div
+            class="p-8 bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 hover:border-primary/50 transition-colors group"
+          >
+            <div
+              class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all"
+            >
+              <span class="material-symbols-outlined text-3xl">shield</span>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Secure Core</h4>
+            <p
+              class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed"
+            >
+              Built with enterprise-grade encryption to keep your data safe and
+              private.
+            </p>
+          </div>
+          <!-- Feature 3 -->
+          <div
+            class="p-8 bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 hover:border-primary/50 transition-colors group"
+          >
+            <div
+              class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all"
+            >
+              <span class="material-symbols-outlined text-3xl">eco</span>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Eco-Friendly</h4>
+            <p
+              class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed"
+            >
+              Sustainably sourced materials designed for a lifetime of heavy
+              use.
+            </p>
+          </div>
+          <!-- Feature 4 -->
+          <div
+            class="p-8 bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 hover:border-primary/50 transition-colors group"
+          >
+            <div
+              class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all"
+            >
+              <span class="material-symbols-outlined text-3xl"
+                >auto_fix_high</span
+              >
+            </div>
+            <h4 class="text-xl font-bold mb-3">Smart AI</h4>
+            <p
+              class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed"
+            >
+              Integrated intelligence that learns from your daily habits and
+              adapts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Product Showcase -->
+    <section class="py-20 px-4">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div
+          class="rounded-3xl overflow-hidden bg-slate-200 dark:bg-slate-800 aspect-square relative"
+        >
+          <img
+            alt="Product detail shot"
+            class="w-full h-full object-cover"
+            data-alt="Close up detail shot of the product texture"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9v7DRDXg7iIPoI2Vk5PnPmL0kHaLOCzlFjC0jIV6XcUQpI58QtmSK6B7hqNVlkMjGkDK4khCZPvdbhYzGw-zsdIptKnhG_tZDFTE5JGll3B1pRNsxHYhbLFzVWsL3-enM_DxdPVuGLi3iT_EfwAZzmVbBqMIPlk5bR2cK_9_KWlrv371NgunG67T6tVttPkjHGGUdaqr1cz4V8F6CpVhXiNHG2kikqnCLlAGBujrKaTQuLpBs1oHMi-8peBYNIhG7_JwQm9etGPB6"
+          />
+          <div
+            class="absolute bottom-6 left-6 right-6 p-6 bg-white/90 dark:bg-black/90 backdrop-blur rounded-2xl"
+          >
+            <p class="text-sm font-medium italic">
+              "The texture and finish are unlike anything I've seen before.
+              Truly premium."
+            </p>
+          </div>
+        </div>
+        <div class="space-y-6">
+          <h2 class="text-3xl md:text-4xl font-black leading-tight">
+            Designed for the Modern Individual
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Every curve, every component, and every interaction has been
+            considered. We spent 18 months in development to ensure that when
+            you hold it, you feel the difference.
+          </p>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary mt-0.5"
+                >check_circle</span
+              >
+              <span>Ergonomic design for effortless daily use</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary mt-0.5"
+                >check_circle</span
+              >
+              <span>Weather-resistant coating for durability</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary mt-0.5"
+                >check_circle</span
+              >
+              <span>Intelligent features that grow with you</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- Testimonials -->
+    <section class="py-20 overflow-hidden bg-white dark:bg-slate-900/50">
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl lg:text-5xl font-black text-center mb-16">
+          Trusted by Pioneers
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700"
+          >
+            <div class="flex gap-1 text-primary mb-4">
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+            </div>
+            <p class="italic text-slate-700 dark:text-slate-300 mb-6">
+              "This product completely changed how I manage my time. The design
+              is breathtaking and the performance is unmatched."
+            </p>
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-slate-200"
+                data-alt="Portrait of a happy customer"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBvaRad3_FBA1j9xL75ntv_n0s6rA2TbSRR0sSZ0XIDIk95_l0DSW9lAmoaAje4APvbbUkWOXztkyR-Bfg9f1-Dzc0B-j2uvmLADdj_DdLfQI1KIwHfeFGSyutKPWHk0dQypthSVQIWBXzLkMHnZOmokdm9PdbRylfxrMkg5Brs0sXgJjaQn1zKdzqYCjucIVwFt45EyBBgFNI-3-1RuhETlbV7f3dUQ7RBAF8dMMIZ6gI1Cl9DVbWn9e52kUwE-OroB3eiDEfWkFVQ&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div>
+                <div class="font-bold">Sarah Jenkins</div>
+                <div class="text-sm text-slate-500">Design Director</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700"
+          >
+            <div class="flex gap-1 text-primary mb-4">
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+            </div>
+            <p class="italic text-slate-700 dark:text-slate-300 mb-6">
+              "The attention to detail is insane. It's rare to find a product
+              that looks this good and works even better."
+            </p>
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-slate-200"
+                data-alt="Portrait of a satisfied male client"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBiG4ikmeXhKXF2t07RgzY-3mhXqChV-GxeNjNJLb932YPp5XTkkYc9xcmOZxzzQzZutdvxHUgieK-U52pJIAXC_XR_EMK_Vm5mw_EcUkGwsHf7uZnTbHmZun2V4GL-90jiHEDQctyziCG7KvKw_RhNHxBSm-stSjgiGKU4WU1zV7VGP89lpcUr23_Rf8J7FK3vzod_qLfPZ01cSel3NGB0_nouMwlG8zcghFu93HrOtzL4IifCTzqlHehNZB9205YiuTX3LQIAiH6j&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div>
+                <div class="font-bold">Mark Thompson</div>
+                <div class="text-sm text-slate-500">Software Engineer</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700"
+          >
+            <div class="flex gap-1 text-primary mb-4">
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+              <span class="material-symbols-outlined">star</span>
+            </div>
+            <p class="italic text-slate-700 dark:text-slate-300 mb-6">
+              "The only product in this category that actually lives up to the
+              hype. I recommend it to everyone I know."
+            </p>
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-slate-200"
+                data-alt="Portrait of a young female professional"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBm8MkP8NGJbn0qSbtuJLBbC3CSIBcGjfvyb_uBeFKU8anTNviuQfPcvCIAtUeMbuWrDcVXRuNbw-4hsZ8SqfJGzB3A1T1Uc4mOdH2Z7ALvhge0ldmLQHP3b136gIGR4-4S05UOcXncmjexhAUTUmMDmZpQiQXSDvy9BfBbBcW-OMAEx35apzxSMvaDsznKMQCckLFawDrVo-9mXfIKo44iua2c4R0A1TZW8YHpqn9msaZuXZ6Zkv5Jj5nsHLC9QJVBAgy9-Po1EjGV&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div>
+                <div class="font-bold">Elena Rodriguez</div>
+                <div class="text-sm text-slate-500">Content Creator</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- FAQ Accordion -->
+    <section class="py-20 bg-background-light dark:bg-black">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="text-3xl lg:text-5xl font-black text-center mb-12">
+          Common Questions
+        </h2>
+        <div class="space-y-4">
+          <div
+            class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 overflow-hidden"
+          >
+            <button
+              class="w-full flex items-center justify-between p-6 text-left hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors"
+            >
+              <span class="font-bold text-lg">What's included in the box?</span>
+              <span class="material-symbols-outlined text-primary"
+                >expand_more</span
+              >
+            </button>
+            <div class="px-6 pb-6 text-slate-600 dark:text-slate-400">
+              Every order includes the main unit, a premium braided charging
+              cable, a protective carry case, and our comprehensive user manual.
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 overflow-hidden"
+          >
+            <button
+              class="w-full flex items-center justify-between p-6 text-left hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors"
+            >
+              <span class="font-bold text-lg">How long is the warranty?</span>
+              <span class="material-symbols-outlined text-primary"
+                >expand_more</span
+              >
+            </button>
+          </div>
+          <div
+            class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 overflow-hidden"
+          >
+            <button
+              class="w-full flex items-center justify-between p-6 text-left hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors"
+            >
+              <span class="font-bold text-lg"
+                >Do you ship internationally?</span
+              >
+              <span class="material-symbols-outlined text-primary"
+                >expand_more</span
+              >
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Final CTA -->
+    <section class="py-24 text-center bg-white dark:bg-slate-900/50">
+      <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-4xl lg:text-6xl font-black mb-8 leading-tight">
+          Ready to transform your lifestyle?
+        </h2>
+        <p
+          class="text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto"
+        >
+          Join 50,000+ early adopters who have already upgraded their world.
+        </p>
+        <button
+          class="px-12 py-6 bg-primary text-white rounded-2xl font-black text-xl hover:scale-105 transition-transform shadow-xl shadow-primary/20"
+        >
+          Order Now - $299.00
+        </button>
+        <p
+          class="mt-6 text-sm text-slate-500 flex items-center justify-center gap-2"
+        >
+          <span class="material-symbols-outlined text-sm text-green-500"
+            >verified</span
+          >
+          30-day money back guarantee
+        </p>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer
+      class="py-12 px-4 border-t border-primary/10 bg-white dark:bg-black/50 backdrop-blur-md"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8"
+      >
+        <div class="flex items-center gap-2">
+          <div class="bg-primary p-1.5 rounded-lg text-white">
+            <span class="material-symbols-outlined text-xl">stat_3</span>
+          </div>
+          <span class="text-xl font-bold tracking-tight">LUXE.</span>
+        </div>
+        <div class="flex gap-6 text-sm font-medium text-slate-500">
+          <a class="hover:text-primary transition-colors" href="#">Privacy</a>
+          <a class="hover:text-primary transition-colors" href="#">Terms</a>
+          <a class="hover:text-primary transition-colors" href="#">Contact</a>
+          <a class="hover:text-primary transition-colors" href="#">Returns</a>
+        </div>
+        <div class="flex gap-4">
+          <a
+            class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-primary hover:text-white transition-all"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-lg">share</span>
+          </a>
+          <a
+            class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-primary hover:text-white transition-all"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-lg">mail</span>
+          </a>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto text-center mt-8 text-xs text-slate-400">
+        © 2024 LUXE Premium Goods. All rights reserved.
+      </div>
+    </footer>
+    <!-- Sticky Mobile CTA -->
+    <div class="fixed bottom-0 left-0 right-0 p-4 lg:hidden z-50">
+      <div
+        class="glass-effect rounded-2xl p-4 shadow-2xl border border-primary/20 flex items-center justify-between"
+      >
+        <div class="flex flex-col">
+          <span
+            class="text-xs text-slate-500 font-bold uppercase tracking-wider"
+            >Total Price</span
+          >
+          <span class="text-xl font-black">$299.00</span>
+        </div>
+        <button
+          class="px-8 py-3 bg-primary text-white rounded-xl font-bold shadow-lg shadow-primary/30"
+        >
+          Order Now
+        </button>
+      </div>
+    </div>
+    <script data-purpose="parallax-effect">
+      // Subtle Mouse Follow Parallax for the product image
+      const productImage = document.getElementById("hero-product-image");
+
+      document.addEventListener("mousemove", (e) => {
+        const { clientX, clientY } = e;
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+
+        const moveX = (clientX - centerX) / 50;
+        const moveY = (clientY - centerY) / 50;
+
+        // Merge with existing floating animation handled by CSS
+        // Note: In a production GSAP environment, we would combine these more smoothly
+        productImage.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      });
+    </script>
+  </body>
+</html>

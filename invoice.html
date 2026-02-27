@@ -1,0 +1,427 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ZentoBD - Professional Invoice</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#ec5b13",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221610",
+            },
+            fontFamily: {
+              display: ["Public Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Public Sans", sans-serif;
+      }
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        .print-shadow-none {
+          box-shadow: none !important;
+        }
+        body {
+          background-color: white !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display"
+  >
+    <!-- Top Navigation / Action Bar -->
+    <nav
+      class="no-print sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-3"
+    >
+      <div class="max-w-5xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="bg-primary p-1.5 rounded-lg">
+            <span class="material-symbols-outlined text-white text-2xl"
+              >account_balance_wallet</span
+            >
+          </div>
+          <h1 class="font-bold text-xl tracking-tight">
+            ZentoBD <span class="text-primary font-normal">Portal</span>
+          </h1>
+        </div>
+        <div class="flex items-center gap-4">
+          <button
+            class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg font-semibold transition-all"
+            onclick="window.print()"
+          >
+            <span class="material-symbols-outlined text-lg">print</span>
+            Print Invoice
+          </button>
+          <button
+            class="flex items-center gap-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 px-5 py-2 rounded-lg font-semibold transition-all"
+          >
+            <span class="material-symbols-outlined text-lg">download</span>
+            Download PDF
+          </button>
+        </div>
+      </div>
+    </nav>
+    <!-- Invoice Content Wrapper -->
+    <main class="max-w-5xl mx-auto my-8 px-6 pb-20">
+      <div
+        class="bg-white dark:bg-slate-900 shadow-xl print-shadow-none rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800"
+      >
+        <!-- Branding Header -->
+        <div
+          class="p-8 sm:p-12 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="size-16 bg-primary rounded-xl flex items-center justify-center"
+            >
+              <svg
+                class="w-10 h-10 text-white"
+                fill="none"
+                viewbox="0 0 48 48"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </div>
+            <div>
+              <h2
+                class="text-3xl font-black tracking-tighter text-slate-900 dark:text-white"
+              >
+                ZentoBD
+              </h2>
+              <p
+                class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-widest"
+              >
+                Enterprise Solutions
+              </p>
+            </div>
+          </div>
+          <div class="text-right">
+            <div
+              class="bg-primary/10 text-primary px-4 py-2 rounded-lg inline-block font-bold text-lg mb-2"
+            >
+              INVOICE
+            </div>
+            <p class="text-slate-900 dark:text-slate-100 font-bold text-xl">
+              #INV-2023-0842
+            </p>
+            <p class="text-slate-500 dark:text-slate-400">
+              Issued: October 24, 2023
+            </p>
+          </div>
+        </div>
+        <!-- Client & Business Info -->
+        <div class="p-8 sm:p-12 grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div class="space-y-4">
+            <h3
+              class="text-xs font-bold uppercase tracking-widest text-primary"
+            >
+              Billed To
+            </h3>
+            <div class="space-y-1">
+              <p class="text-xl font-bold text-slate-900 dark:text-white">
+                John Doe
+              </p>
+              <p class="text-slate-600 dark:text-slate-400">
+                Chief Technology Officer
+              </p>
+              <p class="text-slate-600 dark:text-slate-400">
+                Innovate Tech Ltd.
+              </p>
+              <p class="text-slate-600 dark:text-slate-400">
+                123 Business Avenue, Dhaka, 1212
+              </p>
+              <p class="text-slate-600 dark:text-slate-400">
+                john.doe@innovate.com
+              </p>
+              <p class="text-slate-600 dark:text-slate-400">+880 1234 567890</p>
+            </div>
+          </div>
+          <div class="space-y-4 md:text-right">
+            <h3
+              class="text-xs font-bold uppercase tracking-widest text-primary"
+            >
+              From
+            </h3>
+            <div class="space-y-1">
+              <p class="text-xl font-bold text-slate-900 dark:text-white">
+                ZentoBD Headquarters
+              </p>
+              <p class="text-slate-600 dark:text-slate-400">
+                Gulshan-1, Finance Tower
+              </p>
+              <p class="text-slate-600 dark:text-slate-400">
+                Dhaka, Bangladesh
+              </p>
+              <p class="text-slate-600 dark:text-slate-400">
+                billing@zentobd.com
+              </p>
+              <p class="text-slate-600 dark:text-slate-400">www.zentobd.com</p>
+            </div>
+          </div>
+        </div>
+        <!-- Product Table -->
+        <div class="px-8 sm:px-12 py-4">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b-2 border-slate-200 dark:border-slate-800">
+                  <th class="py-4 font-bold text-slate-900 dark:text-white">
+                    Description
+                  </th>
+                  <th
+                    class="py-4 font-bold text-slate-900 dark:text-white text-center"
+                  >
+                    Qty
+                  </th>
+                  <th
+                    class="py-4 font-bold text-slate-900 dark:text-white text-right"
+                  >
+                    Unit Price
+                  </th>
+                  <th
+                    class="py-4 font-bold text-slate-900 dark:text-white text-right"
+                  >
+                    Amount
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="py-6">
+                    <p class="font-bold text-slate-900 dark:text-white">
+                      Enterprise Software License
+                    </p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Annual subscription for Zento Core Dashboard
+                    </p>
+                  </td>
+                  <td
+                    class="py-6 text-center text-slate-600 dark:text-slate-400"
+                  >
+                    1
+                  </td>
+                  <td
+                    class="py-6 text-right text-slate-600 dark:text-slate-400"
+                  >
+                    $1,200.00
+                  </td>
+                  <td
+                    class="py-6 text-right font-semibold text-slate-900 dark:text-white"
+                  >
+                    $1,200.00
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-6">
+                    <p class="font-bold text-slate-900 dark:text-white">
+                      Cloud Storage Setup
+                    </p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      5TB Secured Managed Storage Cluster
+                    </p>
+                  </td>
+                  <td
+                    class="py-6 text-center text-slate-600 dark:text-slate-400"
+                  >
+                    1
+                  </td>
+                  <td
+                    class="py-6 text-right text-slate-600 dark:text-slate-400"
+                  >
+                    $300.00
+                  </td>
+                  <td
+                    class="py-6 text-right font-semibold text-slate-900 dark:text-white"
+                  >
+                    $300.00
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-6">
+                    <p class="font-bold text-slate-900 dark:text-white">
+                      Priority Support (Annual)
+                    </p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      24/7 dedicated account manager &amp; support
+                    </p>
+                  </td>
+                  <td
+                    class="py-6 text-center text-slate-600 dark:text-slate-400"
+                  >
+                    1
+                  </td>
+                  <td
+                    class="py-6 text-right text-slate-600 dark:text-slate-400"
+                  >
+                    $500.00
+                  </td>
+                  <td
+                    class="py-6 text-right font-semibold text-slate-900 dark:text-white"
+                  >
+                    $500.00
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Calculation & Signature -->
+        <div
+          class="p-8 sm:p-12 grid grid-cols-1 md:grid-cols-2 gap-12 bg-slate-50 dark:bg-slate-900/50"
+        >
+          <div class="flex flex-col justify-end space-y-8">
+            <div class="space-y-4">
+              <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                Authorized Signature
+              </p>
+              <div
+                class="w-64 h-24 border-b-2 border-slate-300 dark:border-slate-700 relative"
+              >
+                <img
+                  alt="Official digital signature of the accountant"
+                  class="opacity-80 dark:invert grayscale brightness-50"
+                  data-alt="Official digital signature graphic"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1A6cYduacepr7FflsR4TIre4qzbtcJDImabdG4ehc3HZU1u0R3LSL_jfliHGIodySsCiqGzFP_XRL7PBL8Ys5LYGLVvPHrBOe5xe4ISK68m0cxgMVvEC1UYRNSgcRx6H0F268WALZkk06gKjcSPZBz7ogREdbscZXjNV-r-qJqYDbhJrzG3FHMLbfmZsgALL8M7p063mEtSlXadXwunSJUnp2krmQb60c6vZpxXCEvEtMNdgmr6IrbHZTlRvrEjnnGmnKj0oTqRwm"
+                />
+                <span
+                  class="absolute bottom-[-24px] left-0 text-xs font-bold text-slate-400 uppercase tracking-widest"
+                  >Finance Director</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div
+              class="flex justify-between items-center text-slate-600 dark:text-slate-400"
+            >
+              <span>Subtotal</span>
+              <span class="font-medium">$2,000.00</span>
+            </div>
+            <div
+              class="flex justify-between items-center text-slate-600 dark:text-slate-400"
+            >
+              <span>Tax (VAT 5%)</span>
+              <span class="font-medium">$100.00</span>
+            </div>
+            <div
+              class="flex justify-between items-center text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 pb-4"
+            >
+              <span>Discount</span>
+              <span class="text-green-600 dark:text-green-400 font-medium"
+                >-$0.00</span
+              >
+            </div>
+            <div class="flex justify-between items-center pt-2">
+              <span class="text-xl font-bold text-slate-900 dark:text-white"
+                >Total Amount</span
+              >
+              <span class="text-3xl font-black text-primary">$2,100.00</span>
+            </div>
+            <div
+              class="bg-primary/5 p-4 rounded-lg border border-primary/20 mt-4"
+            >
+              <p
+                class="text-xs text-primary font-bold uppercase tracking-wider mb-1"
+              >
+                Payment Method
+              </p>
+              <p
+                class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+              >
+                Bank Transfer / Swift: ZENTO-BD-HQ-001
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Footer Note -->
+        <div
+          class="p-8 sm:p-12 border-t border-slate-100 dark:border-slate-800"
+        >
+          <div
+            class="flex flex-col md:flex-row justify-between items-center gap-6"
+          >
+            <div class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+              <p class="font-bold text-slate-700 dark:text-slate-300 mb-1">
+                Terms &amp; Conditions
+              </p>
+              <p>
+                Please make payment within 15 days of receiving this invoice.
+                Late payments may be subject to a 2% monthly service charge.
+                Thank you for your business!
+              </p>
+            </div>
+            <div class="flex gap-4">
+              <div
+                class="size-10 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-400"
+              >
+                <span class="material-symbols-outlined text-xl">language</span>
+              </div>
+              <div
+                class="size-10 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-400"
+              >
+                <span class="material-symbols-outlined text-xl">mail</span>
+              </div>
+              <div
+                class="size-10 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-400"
+              >
+                <span class="material-symbols-outlined text-xl">call</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Helpful Bottom Actions -->
+      <div class="no-print mt-8 flex justify-center gap-4">
+        <button
+          class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors flex items-center gap-2 text-sm font-medium"
+        >
+          <span class="material-symbols-outlined text-lg">help</span>
+          Billing Questions?
+        </button>
+        <span class="text-slate-300 dark:text-slate-700">|</span>
+        <button
+          class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors flex items-center gap-2 text-sm font-medium"
+        >
+          <span class="material-symbols-outlined text-lg">history</span>
+          View Invoice History
+        </button>
+      </div>
+    </main>
+  </body>
+</html>
